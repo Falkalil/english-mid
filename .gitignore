@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+build/
+*.p12
+*.jks
+src/
+build-audio-*.json
