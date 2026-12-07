@@ -107,7 +107,7 @@ def v2_sign(path, key_pem, cert_der):
 
 def main(g, template, p12, pw, out):
     ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    gdir = f'/home/claude/out/supergoal{g}'; tag = f'sgo{g}'; OLD = os.environ.get('OLD_TAG', 'eng1')
+    gdir = os.environ.get('BOOK_DIR', f'/home/claude/out/supergoal{g}'); tag = f'sgo{g}'; OLD = os.environ.get('OLD_TAG', 'eng1')
     T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(T, 'content')); sys.path.insert(0, T)
     import importlib; C = importlib.import_module(f'sg{g}')
     label = C.META['short'] if 'label' not in C.META else C.META['label']
