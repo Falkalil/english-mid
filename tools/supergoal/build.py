@@ -179,7 +179,7 @@ export const LESSONS = {json.dumps(LESSONS, ensure_ascii=False, indent=0)};
             files.append(rel)
     files.sort()
     json.dump(files, open(os.path.join(OUT, 'precache.json'), 'w'))
-    core = ['./', './index.html', './manifest.webmanifest', './precache.json', './fonts/tajawal.css', './js/app.js', './js/data.js', './js/lesson.js', './js/offline.js', './js/practice.js', './js/three.module.min.js', './js/addons/controls/OrbitControls.js', './lessons/index.html', './lessons/js/app.js', './lessons/js/book.js', './lessons/js/kit.js', './lessons/js/play.js', './lessons/js/tts.js', './audio/index.json']
+    core = ['./', './index.html', './manifest.webmanifest', './precache.json', './fonts/tajawal.css', './js/app.js', './js/data.js', './js/lesson.js', './js/offline.js', './js/pen.js', './js/practice.js', './js/three.module.min.js', './js/addons/controls/OrbitControls.js', './lessons/index.html', './lessons/js/app.js', './lessons/js/book.js', './lessons/js/kit.js', './lessons/js/play.js', './lessons/js/tts.js', './audio/index.json']
     sw = open(os.path.join(TOOLS, 'sw.template.js'), encoding='utf-8').read().replace('{{CACHE}}', f'{KEY}-book-v{VER}').replace('{{CORE}}', json.dumps(core))
     open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(sw)
     print(f'grade{g}: {N} pages, {len(ITEMS)} lessons, {len(pairs)} spoken items, {len(BOT)} bot words')

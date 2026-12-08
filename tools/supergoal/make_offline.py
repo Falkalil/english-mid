@@ -33,6 +33,7 @@ def main(g, out):
     H = re.sub(r'<link rel="(apple-touch-icon|icon)"[^>]*href="([^"]+)"[^>]*>', lambda m: m.group(0).replace(m.group(2), b64(os.path.join(gdir, m.group(2)), 'image/png')), H)
     H = re.sub(r'<script type="importmap">.*?</script>', '', H, flags=re.S)
     H = H.replace('<script src="js/offline.js"></script>', '')
+    H = H.replace('<script src="js/pen.js"></script>', '<script>' + open(os.path.join(gdir, 'js/pen.js'), encoding='utf-8').read().replace('</script', '<\\/script') + '</script>')
     js = bundle(os.path.join(gdir, 'js/app.js'), {'three/addons': os.path.join(gdir, 'js/addons'), 'three': os.path.join(gdir, 'js/three.module.min.js')})
     pages = sorted(os.listdir(os.path.join(gdir, 'pages')), key=lambda f: int(f.split('.')[0]))
     IMG = {f'pages/{f}': b64(os.path.join(gdir, 'pages', f), 'image/webp') for f in pages}
